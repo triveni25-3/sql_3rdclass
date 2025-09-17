@@ -1,0 +1,448 @@
+opyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > \c root@localhost
+Creating a session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 20 (X protocol)
+Server version: 8.0.43 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| 10kcoders          |
+| demo               |
+| information_schema |
+| mysql              |
+| performance_schema |
+| practice           |
+| sys                |
+| tech               |
+| techno             |
++--------------------+
+9 rows in set (0.0029 sec)
+ MySQL  localhost:33060+ ssl  SQL > create database abc;
+Query OK, 1 row affected (0.0161 sec)
+ MySQL  localhost:33060+ ssl  SQL > use abc;
+Default schema set to `abc`.
+Fetching global names, object names from `abc` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  abc  SQL > select curdate();
++------------+
+| curdate()  |
++------------+
+| 2025-08-20 |
++------------+
+1 row in set (0.0038 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select * from emp;
+ERROR: 1146: Table 'abc.emp' doesn't exist
+ MySQL  localhost:33060+ ssl  abc  SQL > select curtime();
++-----------+
+| curtime() |
++-----------+
+| 14:26:51  |
++-----------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select sysdate();
++---------------------+
+| sysdate()           |
++---------------------+
+| 2025-08-20 14:27:09 |
++---------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select now();
++---------------------+
+| now()               |
++---------------------+
+| 2025-08-20 14:27:21 |
++---------------------+
+1 row in set (0.0014 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select year();
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+ MySQL  localhost:33060+ ssl  abc  SQL > select year(curdate());
++-----------------+
+| year(curdate()) |
++-----------------+
+|            2025 |
++-----------------+
+1 row in set (0.0054 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select day(curdate());
++----------------+
+| day(curdate()) |
++----------------+
+|             20 |
++----------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select dayname(curdate());
++--------------------+
+| dayname(curdate()) |
++--------------------+
+| Wednesday          |
++--------------------+
+1 row in set (0.0058 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select sysdate() as date;
++---------------------+
+| date                |
++---------------------+
+| 2025-08-20 14:30:59 |
++---------------------+
+1 row in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select now();
++---------------------+
+| now()               |
++---------------------+
+| 2025-08-20 14:31:09 |
++---------------------+
+1 row in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select week(curdate());
++-----------------+
+| week(curdate()) |
++-----------------+
+|              33 |
++-----------------+
+1 row in set (0.0040 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select week();
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+ MySQL  localhost:33060+ ssl  abc  SQL > select week(curdate());
++-----------------+
+| week(curdate()) |
++-----------------+
+|              33 |
++-----------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select dayofweek(curdate());
++----------------------+
+| dayofweek(curdate()) |
++----------------------+
+|                    4 |
++----------------------+
+1 row in set (0.0289 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select hour(curdate());
++-----------------+
+| hour(curdate()) |
++-----------------+
+|               0 |
++-----------------+
+1 row in set (0.0057 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select hour();
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near ')' at line 1
+ MySQL  localhost:33060+ ssl  abc  SQL > select hour(curtime());
++-----------------+
+| hour(curtime()) |
++-----------------+
+|              14 |
++-----------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select minutes(curtime());
+ERROR: 1305: FUNCTION abc.minutes does not exist
+ MySQL  localhost:33060+ ssl  abc  SQL > select minute(curtime());
++-------------------+
+| minute(curtime()) |
++-------------------+
+|                41 |
++-------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select second(curtime());
++-------------------+
+| second(curtime()) |
++-------------------+
+|                15 |
++-------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select addadate(curdate(),10);
+ERROR: 1305: FUNCTION abc.addadate does not exist
+ MySQL  localhost:33060+ ssl  abc  SQL > select adddate(curdate(),10);
++-----------------------+
+| adddate(curdate(),10) |
++-----------------------+
+| 2025-08-30            |
++-----------------------+
+1 row in set (0.0050 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select subdate(curdate(),interval 2 months);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'months)' at line 1
+ MySQL  localhost:33060+ ssl  abc  SQL > select subdate(curdate(),interval 2 month);
++-------------------------------------+
+| subdate(curdate(),interval 2 month) |
++-------------------------------------+
+| 2025-06-20                          |
++-------------------------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_add(curdate(),interval 2 month);
++--------------------------------------+
+| date_add(curdate(),interval 2 month) |
++--------------------------------------+
+| 2025-10-20                           |
++--------------------------------------+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_add(curdate(),interval 2 year);
++-------------------------------------+
+| date_add(curdate(),interval 2 year) |
++-------------------------------------+
+| 2027-08-20                          |
++-------------------------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_sub(curdate(),interval 2 year);
++-------------------------------------+
+| date_sub(curdate(),interval 2 year) |
++-------------------------------------+
+| 2023-08-20                          |
++-------------------------------------+
+1 row in set (0.0022 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_
+                                      -> select date_sub(curdate(),interval 2 year);
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'select date_sub(curdate(),interval 2 year)' at line 2
+ MySQL  localhost:33060+ ssl  abc  SQL > select datediff('2025-05-22','2026-05-22');
++-------------------------------------+
+| datediff('2025-05-22','2026-05-22') |
++-------------------------------------+
+|                                -365 |
++-------------------------------------+
+1 row in set (0.0053 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select dayname('2004-05-05');
++-----------------------+
+| dayname('2004-05-05') |
++-----------------------+
+| Wednesday             |
++-----------------------+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select datediff('2004-05-05','2025-05-05');
++-------------------------------------+
+| datediff('2004-05-05','2025-05-05') |
++-------------------------------------+
+|                               -7670 |
++-------------------------------------+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select yeardiff('2004-05-05','2025-05-05');
+ERROR: 1305: FUNCTION abc.yeardiff does not exist
+ MySQL  localhost:33060+ ssl  abc  SQL > select makedate(2025,365);
++--------------------+
+| makedate(2025,365) |
++--------------------+
+| 2025-12-31         |
++--------------------+
+1 row in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select makedate(year(curdate()),365);
++-------------------------------+
+| makedate(year(curdate()),365) |
++-------------------------------+
+| 2025-12-31                    |
++-------------------------------+
+1 row in set (0.0015 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select makedate(year(curdate()),200);
++-------------------------------+
+| makedate(year(curdate()),200) |
++-------------------------------+
+| 2025-07-19                    |
++-------------------------------+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_format(curdate(),'%d-%m-%y');
++-----------------------------------+
+| date_format(curdate(),'%d-%m-%y') |
++-----------------------------------+
+| 20-08-25                          |
++-----------------------------------+
+1 row in set (0.0055 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_format(curdate(),'%d-%M-%Y');
++-----------------------------------+
+| date_format(curdate(),'%d-%M-%Y') |
++-----------------------------------+
+| 20-August-2025                    |
++-----------------------------------+
+1 row in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_format(curdate(),'%d-%b-%Y');
++-----------------------------------+
+| date_format(curdate(),'%d-%b-%Y') |
++-----------------------------------+
+| 20-Aug-2025                       |
++-----------------------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_format(curdate(),'%a-%b-%Y');
++-----------------------------------+
+| date_format(curdate(),'%a-%b-%Y') |
++-----------------------------------+
+| Wed-Aug-2025                      |
++-----------------------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_format(curdate(),'%B-%M-%Y');
++-----------------------------------+
+| date_format(curdate(),'%B-%M-%Y') |
++-----------------------------------+
+| B-August-2025                     |
++-----------------------------------+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select date_format(curdate(),'%D-%M-%Y');
++-----------------------------------+
+| date_format(curdate(),'%D-%M-%Y') |
++-----------------------------------+
+| 20th-August-2025                  |
++-----------------------------------+
+1 row in set (0.0013 sec)
+ MySQL  lo
+
+ CREATE TABLE Employee (
+                                      ->     EmpID INT PRIMARY KEY AUTO_INCREMENT,  -- Unique Employee ID
+                                      ->     FirstName VARCHAR(50) NOT NULL,        -- Employee First Name
+                                      ->     LastName VARCHAR(50) NOT NULL,         -- Employee Last Name
+                                      ->     Email VARCHAR(100) UNIQUE,             -- Employee Email (must be unique)
+                                      ->     Phone VARCHAR(15),                     -- Contact Number
+                                      ->     HireDate DATE NOT NULL,                -- Date of Joining
+                                      ->     JobTitle VARCHAR(50),                  -- Employee Job Title
+                                      ->     Department VARCHAR(50),                -- Department Name
+                                      ->     Salary DECIMAL(10,2),                  -- Salary (up to 99999999.99)
+                                      ->     ManagerID INT,                         -- Reporting Manager (Self Join)
+                                      ->
+                                      ->     CONSTRAINT fk_manager FOREIGN KEY (ManagerID) REFERENCES Employee(EmpID)
+                                      -> );
+Query OK, 0 rows affected (0.0752 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > -- Insert sample employee records
+Query OK, 0 rows affected (0.0009 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > INSERT INTO Employee (FirstName, LastName, Email, Phone, HireDate, JobTitle, Department, Salary, ManagerID)
+                                      -> VALUES
+                                      -> ('John', 'Doe', 'john.doe@example.com', '9876543210', '2021-05-15', 'Software Engineer', 'IT', 60000.00, NULL),
+                                      -> ('Jane', 'Smith', 'jane.smith@example.com', '9876501234', '2020-03-20', 'Project Manager', 'IT', 90000.00, NULL),
+                                      -> ('Robert', 'Brown', 'robert.brown@example.com', '9876523456', '2022-07-10', 'Business Analyst', 'Finance', 55000.00, 2),
+                                      -> ('Emily', 'Davis', 'emily.davis@example.com', '9876534567', '2023-01-12', 'HR Executive', 'HR', 40000.00, NULL),
+                                      -> ('Michael', 'Wilson', 'michael.wilson@example.com', '9876545678', '2021-11-01', 'Team Lead', 'IT', 75000.00, 2),
+                                      -> ('Sophia', 'Taylor', 'sophia.taylor@example.com', '9876556789', '2022-09-05', 'Software Engineer', 'IT', 62000.00, 5),
+                                      -> ('Daniel', 'Clark', 'daniel.clark@example.com', '9876567890', '2023-03-18', 'Intern', 'IT', 20000.00, 5);
+Query OK, 7 rows affected (0.0101 sec)
+
+Records: 7  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  abc  SQL > select trim('    bujji   ');
++----------------------+
+| trim('    bujji   ') |
++----------------------+
+| bujji                |
++----------------------+
+1 row in set (0.0045 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select ltrim('    bujji   ');
++-----------------------+
+| ltrim('    bujji   ') |
++-----------------------+
+| bujji                 |
++-----------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select rtrim('    bujji   ');
++-----------------------+
+| rtrim('    bujji   ') |
++-----------------------+
+|     bujji             |
++-----------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select lpad('bujji',6,'*');
++---------------------+
+| lpad('bujji',6,'*') |
++---------------------+
+| *bujji              |
++---------------------+
+1 row in set (0.0019 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select lpad('bujji',9,'*');
++---------------------+
+| lpad('bujji',9,'*') |
++---------------------+
+| ****bujji           |
++---------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select rpad('bujji',9,'*');
++---------------------+
+| rpad('bujji',9,'*') |
++---------------------+
+| bujji****           |
++---------------------+
+1 row in set (0.0016 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select rpad('bujji',6,'*');
++---------------------+
+| rpad('bujji',6,'*') |
++---------------------+
+| bujji*              |
++---------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select rpad('bujji',6,'1');
++---------------------+
+| rpad('bujji',6,'1') |
++---------------------+
+| bujji1              |
++---------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select rpad('bujji',10,'&');
++----------------------+
+| rpad('bujji',10,'&') |
++----------------------+
+| bujji&&&&&           |
++----------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select rpad(ename,length(ename)+5,'*') from Employee;
+ERROR: 1054: Unknown column 'ename' in 'field list'
+ MySQL  localhost:33060+ ssl  abc  SQL > select rpad(FirstName,length(FirstName)+5,'*') from Employee;
++-----------------------------------------+
+| rpad(FirstName,length(FirstName)+5,'*') |
++-----------------------------------------+
+| John*****                               |
+| Jane*****                               |
+| Robert*****                             |
+| Emily*****                              |
+| Michael*****                            |
+| Sophia*****                             |
+| Daniel*****                             |
++-----------------------------------------+
+7 rows in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select substring('bujji',2,5);
++------------------------+
+| substring('bujji',2,5) |
++------------------------+
+| ujji                   |
++------------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select substring('bujji',2,4);
++------------------------+
+| substring('bujji',2,4) |
++------------------------+
+| ujji                   |
++------------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select substring('bujji',2,3);
++------------------------+
+| substring('bujji',2,3) |
++------------------------+
+| ujj                    |
++------------------------+
+1 row in set (0.0018 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select locate('i','Bujji');
++---------------------+
+| locate('i','Bujji') |
++---------------------+
+|                   5 |
++---------------------+
+1 row in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select left('Bujji',3);
++-----------------+
+| left('Bujji',3) |
++-----------------+
+| Buj             |
++-----------------+
+1 row in set (0.0020 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select right('Bujji',2);
++------------------+
+| right('Bujji',2) |
++------------------+
+| ji               |
++------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select right('Bujji',1);
++------------------+
+| right('Bujji',1) |
++------------------+
+| i                |
++------------------+
+1 row in set (0.0017 sec)
+ MySQL  localhost:33060+ ssl  abc  SQL > select instr('Bujji',1);
++------------------+
+| instr('Bujji',1) |
++------------------+
+|                0 |
++------------------+
+1 row in set (0.0016 sec)
